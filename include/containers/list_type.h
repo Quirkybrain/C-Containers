@@ -10,7 +10,7 @@
 #define LIST_TYPE_H_
 
 
-#include "list.h"
+#include "containers/list.h"
 
 /**
  * @brief 为元素类型生成链表包装类型和操作函数

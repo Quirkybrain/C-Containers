@@ -9,7 +9,7 @@
 #ifndef LIST_INTERNAL_H_
 #define LIST_INTERNAL_H_
 
-#include "list.h"
+#include "containers/list.h"
 
 /**
  * @brief List 操作接口

@@ -2,16 +2,16 @@ CC ?= cc
 CPPFLAGS += -Iinclude
 CFLAGS ?= -std=gnu11 -Wall -Wextra -Werror -g
 BUILD_DIR := build
-SOURCES := src/list.c src/slist.c
+SOURCES := src/list/list.c src/list/slist.c
 TESTS := $(BUILD_DIR)/test_list $(BUILD_DIR)/test_ownership $(BUILD_DIR)/test_create $(BUILD_DIR)/test_types $(BUILD_DIR)/test_generic
-HEADERS := $(wildcard include/*.h src/*.h)
+HEADERS := $(wildcard include/containers/*.h src/list/*.h)
 
 .PHONY: test clean
 
 test: $(TESTS)
 	@set -e; for test in $(abspath $(TESTS)); do "$$test"; done
 
-$(BUILD_DIR)/%: test/%.c $(SOURCES) $(HEADERS) | $(BUILD_DIR)
+$(BUILD_DIR)/%: test/list/%.c $(SOURCES) $(HEADERS) | $(BUILD_DIR)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $< $(SOURCES) $(LDFLAGS) $(LDLIBS) -o $@
 
 $(BUILD_DIR):

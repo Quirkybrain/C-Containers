@@ -10,7 +10,7 @@
 #define S_LIST_H_
 
 
-#include "list.h"
+#include "containers/list.h"
 
 /** @brief 弹出首元素，数据所有权转移给调用方 */
 static  ListElemResult          slist_pop_front  (List* self);

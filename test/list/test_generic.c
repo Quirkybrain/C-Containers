@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "list.h"
+#include "containers/list.h"
 
 static int int_equals(const void* a, const void* b) {
         return *(const int*)a == *(const int*)b;

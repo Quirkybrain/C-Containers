@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "list_type.h"
+#include "containers/list_type.h"
 
 static int int_equal(const void* a, const void* b) {
         return *(const int*)a == *(const int*)b;

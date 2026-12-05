@@ -1,7 +1,7 @@
 #include <assert.h>
 #include <stdio.h>
 
-#include "list.h"
+#include "containers/list.h"
 
 static int equals(const void* a, const void* b) { return *(const int*)a == *(const int*)b; }
 static int copy(void* dst, const void* src) { *(int*)dst = *(const int*)src; return 1; }
