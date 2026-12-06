@@ -15,7 +15,7 @@
  * @brief List 操作接口
  *
  * push 复制传入元素，原元素仍由调用方管理。
- * pop 移除元素并转移其数据所有权，调用方使用后须调用 drop 并 free。
+ * pop 移除元素并转移其数据所有权，调用方使用后须调用 drop（如有）并 free。
  * get 返回链表内部元素的只读借用指针，不能由调用方释放；元素被删除或
  * 链表被销毁后该指针失效。pop 移除该元素后，其数据由 pop 的调用方管理。
  * remove 和 destroy 清理并释放仍由链表持有的元素。
@@ -43,10 +43,11 @@ typedef struct List {
 } List;
 
 /**
- * @brief 创建单链表
- * @param elem_size 单个元素的字节数
- * @param ops 元素类型操作表
- * @return 创建的链表和错误码的打包结果
+ * @brief 创建并初始化单链表
+ * @param elem_size 元素的字节数，必须大于零
+ * @param ops 元素操作表；copy 和 equals 必须非空，drop 可以为空
+ * @return 成功时返回 LIST_OK 和链表指针；参数无效或分配失败时返回对应错误码及 NULL
+ * @details 操作表会被复制；成功创建的链表由调用方负责销毁。
  */
 ListCreateResult slist_create(size_t elem_size, const ListTypeOps* ops);
 
