@@ -50,4 +50,12 @@ typedef struct List {
  */
 ListCreateResult slist_create(size_t elem_size, const ListTypeOps* ops);
 
+/**
+ * @brief 创建并初始化双向链表
+ * @param elem_size 元素的字节数，必须大于零
+ * @param ops 元素操作表；copy 和 equals 必须非空，drop 可以为空
+ * @return 成功时返回 LIST_OK 和链表指针；参数无效或分配失败时返回对应错误码及 NULL
+ * @details 操作表会被复制；成功创建的链表由调用方负责销毁。
+ */
+ListCreateResult dlist_create(size_t elem_size, const ListTypeOps* ops);
 #endif

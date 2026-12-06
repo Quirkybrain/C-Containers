@@ -2,7 +2,7 @@ CC ?= cc
 CPPFLAGS += -Iinclude
 CFLAGS ?= -std=gnu11 -Wall -Wextra -Werror -g
 BUILD_DIR := build
-SOURCES := src/list/list.c src/list/slist.c
+SOURCES := src/list/list.c src/list/slist.c src/list/dlist.c
 TESTS := $(BUILD_DIR)/test_list $(BUILD_DIR)/test_ownership $(BUILD_DIR)/test_create $(BUILD_DIR)/test_types $(BUILD_DIR)/test_generic
 HEADERS := $(wildcard include/containers/*.h src/list/*.h)
 
