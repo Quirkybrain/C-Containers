@@ -40,6 +40,7 @@ ListCreateResult create_list(
         case SINGLY:
                 return slist_create(elem_size, ops);
         case DOUBLY:
+                return dlist_create(elem_size, ops);
         case CIRCULAR:
         case CIRCULAR_DOUBLY:
                 return (ListCreateResult){
