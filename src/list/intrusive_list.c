@@ -15,14 +15,14 @@
 #include "containers/intrusive_list.h"
 
 static void intrusive_node_add(
-        IntrusiveNode* new,
+        IntrusiveNode* new_node,
         IntrusiveNode* prev,
         IntrusiveNode* next
 ) {
-        new->next = next;
-        new->prev = prev;
-        prev->next = new;
-        next->prev = new;
+        new_node->next = next;
+        new_node->prev = prev;
+        prev->next = new_node;
+        next->prev = new_node;
 }
 
 static void intrusive_node_delete(
@@ -38,8 +38,8 @@ void intrusive_node_init(IntrusiveNode* head) {
         head->prev = head;
 }
 
-void intrusive_node_insert_before(IntrusiveNode* new, IntrusiveNode* target) {
-        intrusive_node_add(new, target->prev, target);
+void intrusive_node_insert_before(IntrusiveNode* new_node, IntrusiveNode* target) {
+        intrusive_node_add(new_node, target->prev, target);
 }
 
 void intrusive_node_remove(IntrusiveNode* target) {
@@ -58,17 +58,17 @@ IntrusiveList* intrusive_list_create(void) {
 }
 
 void intrusive_list_push_front(
-        IntrusiveNode* new,
+        IntrusiveNode* new_node,
         IntrusiveList* head
 ) {
-        intrusive_node_insert_before(new, head->next);
+        intrusive_node_insert_before(new_node, head->next);
 }
 
 void intrusive_list_push_back(
-        IntrusiveNode* new,
+        IntrusiveNode* new_node,
         IntrusiveList* head
 ) {
-        intrusive_node_insert_before(new, head);
+        intrusive_node_insert_before(new_node, head);
 }
 
 void intrusive_list_pop_front(IntrusiveList* head) {
@@ -78,4 +78,14 @@ void intrusive_list_pop_front(IntrusiveList* head) {
 void intrusive_list_pop_back(IntrusiveList* head) {
         IntrusiveNode* tail = head->prev;
         intrusive_node_remove(tail);
+}
+
+void intrusive_list_destroy(IntrusiveList* head) {
+        IntrusiveNode* pos;
+        IntrusiveNode* tmp;
+        i_list_for_each_safe(pos, tmp, head) {
+                intrusive_node_remove(pos);
+        }
+
+        free(head);
 }
