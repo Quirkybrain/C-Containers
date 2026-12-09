@@ -4,9 +4,6 @@
  * @brief 侵入式链表操作
  * @version 0.1
  * @date 2026-12-07
- * 
- * @copyright Copyright (c) 2026
- * 
  */
 
 #include <stdlib.h>
@@ -71,13 +68,24 @@ void intrusive_list_push_back(
         intrusive_node_insert_before(new_node, head);
 }
 
-void intrusive_list_pop_front(IntrusiveList* head) {
-        intrusive_node_remove(head->next);
+IntrusiveNode* intrusive_list_pop_front(IntrusiveList* head) {
+        if (head->next == head && head->prev == head) {
+                return NULL;
+        }
+
+        IntrusiveNode* node = head->next;
+        intrusive_node_remove(node);
+        return node;
 }
 
-void intrusive_list_pop_back(IntrusiveList* head) {
+IntrusiveNode* intrusive_list_pop_back(IntrusiveList* head) {
+        if (head->next == head && head->prev == head) {
+                return NULL;
+        }
+
         IntrusiveNode* tail = head->prev;
         intrusive_node_remove(tail);
+        return tail;
 }
 
 void intrusive_list_destroy(IntrusiveList* head) {
