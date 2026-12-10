@@ -59,4 +59,6 @@ ListCreateResult slist_create(size_t elem_size, const ListTypeOps* ops);
  * @details 操作表会被复制；成功创建的链表由调用方负责销毁。
  */
 ListCreateResult dlist_create(size_t elem_size, const ListTypeOps* ops);
+
+ListCreateResult cdlist_create(size_t elem_size, const ListTypeOps* ops);
 #endif

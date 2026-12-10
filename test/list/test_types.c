@@ -49,9 +49,10 @@ static void test_kind(ListKind kind) {
 }
 
 int main(void) {
-        /* 两种链表实现都使用相同的类型化包装接口。 */
+        /* 所有支持的链表实现都使用相同的类型化包装接口。 */
         test_kind(SINGLY);
         test_kind(DOUBLY);
+        test_kind(CIRCULAR_DOUBLY);
         puts("test_types: OK");
         return 0;
 }

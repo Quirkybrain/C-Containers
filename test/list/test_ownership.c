@@ -88,9 +88,10 @@ static void test_kind(ListKind kind) {
 }
 
 int main(void) {
-        /* 两种链表都遵循相同的元素所有权约定。 */
+        /* 所有支持的链表都遵循相同的元素所有权约定。 */
         test_kind(SINGLY);
         test_kind(DOUBLY);
+        test_kind(CIRCULAR_DOUBLY);
         puts("test_ownership: OK");
         return 0;
 }

@@ -42,10 +42,12 @@ ListCreateResult create_list(
         case DOUBLY:
                 return dlist_create(elem_size, ops);
         case CIRCULAR:
-        case CIRCULAR_DOUBLY:
                 return (ListCreateResult){
                         .code = LIST_UNSUPPORTED_TYPE,
                         .list = NULL};
+        case CIRCULAR_DOUBLY:
+                return cdlist_create(elem_size, ops);
+
         default:
                 return (ListCreateResult){LIST_INVALID_TYPE, NULL};
         }

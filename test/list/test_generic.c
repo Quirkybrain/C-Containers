@@ -49,9 +49,10 @@ static void test_kind(ListKind kind) {
 }
 
 int main(void) {
-        /* 同一组通用接口测试分别运行于两种链表。 */
+        /* 同一组通用接口测试分别运行于所有支持的链表。 */
         test_kind(SINGLY);
         test_kind(DOUBLY);
+        test_kind(CIRCULAR_DOUBLY);
         puts("test_generic: OK");
         return 0;
 }

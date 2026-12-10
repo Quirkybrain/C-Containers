@@ -130,8 +130,10 @@ int main(void) {
         /* 相同场景分别验证单向和双向实现。 */
         test_kind(SINGLY);
         test_kind(DOUBLY);
+        test_kind(CIRCULAR_DOUBLY);
         test_mixed_operations(SINGLY);
         test_mixed_operations(DOUBLY);
+        test_mixed_operations(CIRCULAR_DOUBLY);
         puts("test_list: OK");
         return 0;
 }

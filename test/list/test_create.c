@@ -15,15 +15,16 @@ int main(void) {
         assert(create_list(SINGLY, sizeof(int), NULL).code == LIST_NULL_OPS);
         assert(create_list(SINGLY, sizeof(int), &no_copy).code == LIST_NULL_COPY_OP);
         assert(create_list(SINGLY, sizeof(int), &no_equals).code == LIST_NULL_EQUALS_OP);
-        /* 单向和双向链表都能创建，且空链表可以销毁。 */
-        for (ListKind kind = SINGLY; kind <= DOUBLY; kind++) {
+        /* 已支持的链表都能创建，且空链表可以销毁。 */
+        const ListKind kinds[] = { SINGLY, DOUBLY, CIRCULAR_DOUBLY };
+        for (size_t i = 0; i < sizeof(kinds) / sizeof(kinds[0]); i++) {
+                ListKind kind = kinds[i];
                 ListCreateResult created = create_list(kind, sizeof(int), &ops);
                 assert(created.code == LIST_OK && created.list);
                 assert(list_destroy(created.list) == LIST_OK);
         }
-        /* 循环链表尚不支持，未定义的类型返回非法类型错误。 */
+        /* 循环单链表尚不支持，未定义的类型返回非法类型错误。 */
         assert(create_list(CIRCULAR, sizeof(int), &ops).code == LIST_UNSUPPORTED_TYPE);
-        assert(create_list(CIRCULAR_DOUBLY, sizeof(int), &ops).code == LIST_UNSUPPORTED_TYPE);
         assert(create_list((ListKind)100, sizeof(int), &ops).code == LIST_INVALID_TYPE);
         puts("test_create: OK");
         return 0;
