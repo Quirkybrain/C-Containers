@@ -81,7 +81,6 @@ ListCreateResult dlist_create(
         size_t elem_size,
         const ListTypeOps* ops
 ) {
-        
         /* 检查元素大小和必需的类型操作并返回相应错误码 */
         if (elem_size <= 0) {
                 return (ListCreateResult){
@@ -145,7 +144,7 @@ ListCreateResult dlist_create(
                 .list = &dlist->base
         };
 }
-static ListElemResult dlist_pop_front (List* self) {
+static ListElemResult dlist_pop_front(List* self) {
         if (!self) {
                 return (ListElemResult){
                         .code = LIST_NULL_LIST,
@@ -159,7 +158,7 @@ static ListElemResult dlist_pop_front (List* self) {
                 !dlist->head ||
                 !dlist->tail
         ) {
-                return (ListElemResult) {
+                return (ListElemResult){
                         .code = LIST_EMPTY,
                         .elem = NULL
                 };
@@ -187,7 +186,7 @@ static ListElemResult dlist_pop_front (List* self) {
         };
 }
 
-static ListElemResult dlist_pop_back (List* self) {
+static ListElemResult dlist_pop_back(List* self) {
         if (!self) {
                 return (ListElemResult){
                         .code = LIST_NULL_LIST,
@@ -228,7 +227,7 @@ static ListElemResult dlist_pop_back (List* self) {
         };
 }
 
-static ListErrorCode dlist_push_front (List* self, const void* elem) {
+static ListErrorCode dlist_push_front(List* self, const void* elem) {
         if (!self) {
                 return LIST_NULL_LIST;
         }
@@ -273,7 +272,7 @@ static ListErrorCode dlist_push_front (List* self, const void* elem) {
         return LIST_OK;
 }
 
-static ListErrorCode dlist_push_back (List* self, const void* elem) {
+static ListErrorCode dlist_push_back(List* self, const void* elem) {
         if (!self) {
                 return LIST_NULL_LIST;
         }
@@ -318,7 +317,7 @@ static ListErrorCode dlist_push_back (List* self, const void* elem) {
         return LIST_OK;
 }
 
-static ListErrorCode dlist_remove (List* self, const size_t index) {
+static ListErrorCode dlist_remove(List* self, const size_t index) {
         if (!self) {
                 return LIST_NULL_LIST;
         }
@@ -337,7 +336,7 @@ static ListErrorCode dlist_remove (List* self, const size_t index) {
         return LIST_OK;
 }
 
-static ListErrorCode dlist_destroy (List* self) {
+static ListErrorCode dlist_destroy(List* self) {
         if (!self) {
                 return LIST_NULL_LIST;
         }
@@ -361,7 +360,7 @@ static ListErrorCode dlist_destroy (List* self) {
         return LIST_OK;
 }
 
-static R_ListElemResult dlist_get (const List* self, const size_t index) {
+static R_ListElemResult dlist_get(const List* self, const size_t index) {
         if (!self) {
                 return (R_ListElemResult){
                         .code = LIST_NULL_LIST,
@@ -384,7 +383,7 @@ static R_ListElemResult dlist_get (const List* self, const size_t index) {
                 .elem = (const void*)result->data
         };
 }
-static ListIndexResult dlist_index_of (const List* self, const void* target) {
+static ListIndexResult dlist_index_of(const List* self, const void* target) {
         if (!self) {
                 return (ListIndexResult){
                         .code = LIST_NULL_LIST,
